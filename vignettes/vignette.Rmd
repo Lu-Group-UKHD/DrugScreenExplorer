@@ -71,15 +71,15 @@ The package can achieve the following functions:
 1, data preprocessing, including processing raw data and normalization of raw data;
 2, check and report the quality of the screen data    
 3, detect and adjust for plate and edge effects    
-4, summarize drug effects using several measures, e.g., IC50 and AUC
+4, summarize drug effects using several measures, e.g., IC50, AUC, and DSS
 5, explore these measures for association, 
 5, summarize the synergy or antagonism effects of two-drug combination     
-6, using a shiny app to explore process data interactively   
+6, use a shiny app to explore process data interactively   
 
-*DrugScreenExplorer* was original designed to proceed the single drug screening, 
-but now extended to two-drug combinations.    
+*DrugScreenExplorer* was originally designed to process single drug screening, 
+but has now been extended to also handle drug combination analyses.    
 
-```{r, message = FALSE, warning = FALSE}
+```{r load_libraries, message = FALSE, warning = FALSE}
 library(DrugScreenExplorer)
 library(tidyr)
 library(dplyr)
@@ -87,21 +87,6 @@ library(gridExtra)
 library(ggplot2)
 library(tools)
 ```
-
-
-# Installation
-
-The *DrugScreenExplorer* package can be installed from  Bioconductor using the 
-following commands:
-
-```{r, eval = FALSE}
-
-if (!requireNamespace("BiocManager", quietly = TRUE))
-     install.packages("BiocManager")
-BiocManager::install("DrugScreenExplorer")
-
-```
-
 
 # Data import
 
@@ -152,12 +137,12 @@ column can be used as in the plate annotation file.
 
 ## Functions for creating annotation files
 
-Besides create the well and plate annotations files manually, there are two 
-functions can be used to help create the annotation input files.
+Rather than filling out the well and plate annotations files manually, 
+there are two functions can be used to help create these annotation files.
 
 ### createPlateInput()
 
-The function creates a framework for the plate annotation input based on the 
+The function creates a file for the plate annotation input based on the 
 raw data files and folder structure in the raw data folder.
 
 ```{r}
@@ -226,10 +211,6 @@ createWellInput(file = "wellAnno.csv", colNum = 24, rowNum = 16,
                 entries = c("name", "concentration"),
                 platePerSample = 2)
 ```
-In the *wellAnno.csv* file, an additional column *plateID* will be created, 
-indicating the index of the plate layout type. It is important that a *plateID* 
-column must also be created manually in the plate annotation file, to specify 
-which plate layout a certain plate is using. 
 
 ## Read in the whole experiment
 
@@ -248,8 +229,6 @@ wellFile  <- system.file("testData/wellAnno/wellAnno.tsv",
 screenData <- readScreen(rawDir = rawFolder, 
                          plateAnnotationFile = plateFile,
                          wellAnnotationFile = wellFile, 
-                         rowRange = c(3,18), colRange = 2, 
-                         sep = "[;\t]",
                          negWell <- c("DMSO","PBS"), posWell = c())
 head(screenData)
 
@@ -285,14 +264,15 @@ $x_{normalized} = \frac{x - Median(x_{pos})}{Median(x_{neg}) - Median(x_{pos})}$
 
 
 ```{r,message=FALSE}
-screenData <- readScreen(rawDir = rawFolder, 
-                         plateAnnotationFile = plateFile,
-                         wellAnnotationFile = wellFile, 
-                         rowRange = c(3, 18), colRange = 2, 
-                         sep = "[;\t]",
-                         negWell <- c("DMSO","PBS"), posWell = c(),
-                         normalization = TRUE, method = "negatives", 
-                         discardLayer = 2)
+screenData <- readScreen(
+                          rawFolder, 
+                          plateAnnotationFile = plateFile,
+                          wellAnnotationFile = wellFile,
+                          negWell = c("DMSO", "PBS"),
+                          posWell = c(),
+                          normalization = TRUE, 
+                          method = "negatives"
+                        )
 head(screenData %>% 
        dplyr::select(wellID, value, sampleID, drug, concentration, wellType, normVal))
 ```
