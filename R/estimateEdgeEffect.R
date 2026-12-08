@@ -22,7 +22,6 @@
 #' Default value is "fileName". If one identifier matches several plates, error
 #' bars indicating standard deviations will be shown in the plot.
 #' @export
-#' @import ggplot2 dplyr
 #' @return Depends on the number \emph{N} specified with the \code{nLayer}
 #' argument, this function will add \emph{N} columns with the names edgeRatio1,
 #' edgeRatio2, ... edgeRation\emph{N}. Each column contains the estimated edge

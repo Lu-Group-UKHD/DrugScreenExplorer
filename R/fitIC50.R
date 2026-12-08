@@ -17,7 +17,6 @@
 #' @param ... further arguments to be passed to dr4pl function in dr4pl package.
 #' @export fitIC50
 #' @importFrom dr4pl dr4pl
-#' @import rlang
 #' @return fitIC50 returns an object of class 'fitIC50', which is a list
 #' containing the following components:
 #' \item{model}{the input dose-response table}

@@ -6,26 +6,16 @@
 #' @param ... additional arguments
 #' @return Shiny server function
 #'
-#' @import pheatmap
-#' @import RColorBrewer
-#' @import plotly
-#' @import dr4pl
-#' @import DT
-#' @import shinyBS
-#' @import Rtsne
+#' @importFrom shinyBS bsTooltip
 #' @import dplyr
 #' @import ggplot2
 #' @import shiny
-#' @import plotly
-#' @import stats
 #' @importFrom ggbeeswarm geom_beeswarm
 #' @importFrom utils unzip
 #' @importFrom tidyr spread
 #' @importFrom tibble tibble
 #' @importFrom purrr map
 #' @importFrom broom tidy
-#' @importFrom DT renderDT datatable
-#' @importFrom shinyBS bsTooltip
 #'
 #'
 .buildServer <- function(...) {
@@ -751,7 +741,7 @@
       } else if (input$ifNorm == "raw count") {
         matPlate <- mutate(matPlate, val = value)
       } else if (input$ifNorm == "z-score") {
-        matPlate <- mutate(matPlate, val = (value - mean(value)) / sd(value))
+        matPlate <- mutate(matPlate, val = (value - mean(value)) / stats::sd(value))
       }
 
       req("val" %in% names(matPlate), nrow(matPlate) > 0)
@@ -791,18 +781,18 @@
       df
     })
 
-    output$edgeEffectPlot <- renderPlotly({
+    output$edgeEffectPlot <- plotly::renderPlotly({
       req(edgeEffectMatrix())
 
       df <- edgeEffectMatrix()
       p <- plotPlate(df, plotType = "edgeEffect")
 
-      ggplotly(p[[1]])
+      plotly::ggplotly(p[[1]])
     })
 
 
     # plot the heatmap
-    output$plateHeatmap <- renderPlotly({
+    output$plateHeatmap <- plotly::renderPlotly({
 
       data <- plotTab()
       req(nrow(data) > 0, "val" %in% names(data))
@@ -841,7 +831,7 @@
                                      name = input$ifNorm)
       }
 
-      plot <- ggplotly(p, source = "A")
+      plot <- plotly::ggplotly(p, source = "A")
       plot <- plotly::event_register(plot, "plotly_click")
       plotly::config(plot, displayModeBar = FALSE)
     })
@@ -863,10 +853,10 @@
                          rowID == levels(plotTab()$rowID)[s$y],
                          colID == levels(plotTab()$colID)[s$x]) %>%
         select(!!showAnno) %>%
-        mutate(`plate median value` = median(plotTab()$value)) %>%
+        mutate(`plate median value` = stats::median(plotTab()$value)) %>%
         t()
 
-      datatable(infoTab,
+      DT::datatable(infoTab,
                 colnames = "",
                 selection = "none",
                 options = list(dom = "t"))
@@ -890,7 +880,7 @@
     })
 
     # dose-response curve for selected drugs if possible.
-    output$detailPlot <- renderPlotly({
+    output$detailPlot <- plotly::renderPlotly({
 
       if (any(!c("drug", "concentration") %in% colnames(plotTab()))) {
         text <- "drug name, concentration and normalized viability\n must
@@ -977,8 +967,8 @@
           }
         }
       }
-      ggplotly(p) %>%
-        config(displayModeBar = FALSE)
+      plotly::ggplotly(p) %>%
+        plotly::config(displayModeBar = FALSE)
     })
 
     ##############################################################################
@@ -1148,9 +1138,9 @@
 
     ####3.5 Outputs and Plots####
 
-    output$curvePlot <- renderPlotly({
-      ggplotly(doseCurves()) %>%
-        config(displayModeBar = FALSE)
+    output$curvePlot <- plotly::renderPlotly({
+      plotly::ggplotly(doseCurves()) %>%
+        plotly::config(displayModeBar = FALSE)
     })
 
     ####3.6 Warnings, notifications, and messages####
@@ -1274,12 +1264,12 @@
 
       # in case the column names begins with number and changed by R
       idMap$new <- colnames(viabMat)
-      viabMat <- viabMat[complete.cases(viabMat), ]
+      viabMat <- viabMat[stats::complete.cases(viabMat), ]
       #only use drugs that present in all samples
 
       # variant filtering
       sds <- apply(viabMat, 1, sd)
-      viabMat <- viabMat[sds >= quantile(sds, 1 - input$topPercent/100), ]
+      viabMat <- viabMat[sds >= stats::quantile(sds, 1 - input$topPercent/100), ]
 
       # CRITICAL FIX: Ensure the matrix is not empty before returning it
       shiny::req(nrow(viabMat) > 0)
@@ -1290,7 +1280,7 @@
     # reactive object for PCA
     tabPCA <- reactive({
       viabMat <- plotMat()$viabMat
-      pcaRes  <- prcomp(t(viabMat), scale = FALSE, center = TRUE)
+      pcaRes  <- stats::prcomp(t(viabMat), scale = FALSE, center = TRUE)
       varExp  <- (pcaRes$sdev^2 / sum(pcaRes$sdev^2)) * 100
       pcaTab  <- data.frame(pcaRes$x[, c(1, 2)])
       names(varExp) <- colnames(pcaRes$x)
@@ -1303,10 +1293,10 @@
 
       viabMat <- plotMat()$viabMat
       # prepare distance matrix
-      distViab <- dist(t(viabMat))
+      distViab <- stats::dist(t(viabMat))
 
       tsneRes <- tryCatch({
-        tsneRes <- Rtsne(distViab,  # You will need to ensure distViab is defined in your Shiny app
+        tsneRes <- Rtsne::Rtsne(distViab,  # You will need to ensure distViab is defined in your Shiny app
                          perplexity = input$perplex,
                          theta = 0,
                          max_iter = input$Niter,
@@ -1359,8 +1349,8 @@ plotAll <- eventReactive(input$doPlot, {
 
   # --- 1. HEATMAP ---
   if (input$plotType == "Heatmap") {
-    hc <- hclust(as.dist(1 - cor(viabMat)), method = "ward.D2")
-    hr <- hclust(as.dist(1 - cor(t(viabMat))), method = "ward.D2")
+    hc <- stats::hclust(stats::as.dist(1 - stats::cor(viabMat)), method = "ward.D2")
+    hr <- stats::hclust(stats::as.dist(1 - stats::cor(t(viabMat))), method = "ward.D2")
 
     if (input$ifRowNorm == "Row") {
       viabMat <- t(scale(t(viabMat)))
@@ -1388,8 +1378,8 @@ plotAll <- eventReactive(input$doPlot, {
 
   # --- 2. DRUG-DRUG CORRELATION ---
   } else if (input$plotType == "Drug-drug correlation") {
-    corMat <- cor(t(viabMat), method = "spearman")
-    hc_cor <- hclust(as.dist(1 - corMat), method = "ward.D2")
+    corMat <- stats::cor(t(viabMat), method = "spearman")
+    hc_cor <- stats::hclust(stats::as.dist(1 - corMat), method = "ward.D2")
     corMat_ordered <- corMat[hc_cor$order, hc_cor$order]
 
     plotTab <- as.data.frame(corMat_ordered) %>%
@@ -1444,8 +1434,8 @@ plotAll <- eventReactive(input$doPlot, {
     ####4.5 Outputs and Plots####
 
 # Single renderPlotly handles everything smoothly
-output$clusterPlot <- renderPlotly({
-  ggplotly(plotAll())
+output$clusterPlot <- plotly::renderPlotly({
+  plotly::ggplotly(plotAll())
 })
     # download the cluster plot
     # output$download <- downloadHandler(
@@ -1659,7 +1649,7 @@ output$clusterPlot <- renderPlotly({
               mutate(out = map(model, broom::tidy)) %>%
               unnest(out) %>%
               ungroup() %>%
-              mutate(diffMean = estimate2 - estimate1, adjusted.p = p.adjust(p.value, method = "BH")) %>%
+              mutate(diffMean = estimate2 - estimate1, adjusted.p = stats::p.adjust(p.value, method = "BH")) %>%
               select(drug, diffMean, p.value, adjusted.p) %>%
               arrange(p.value)
 
@@ -1687,7 +1677,7 @@ output$clusterPlot <- renderPlotly({
               mutate(out = map(model, broom::tidy)) %>%
               unnest(out) %>%
               ungroup() %>%
-              mutate(coefficient = estimate, adjusted.p = p.adjust(p.value, method = "BH")) %>%
+              mutate(coefficient = estimate, adjusted.p = stats::p.adjust(p.value, method = "BH")) %>%
               select(drug, coefficient, p.value, adjusted.p) %>%
               arrange(p.value)
 
@@ -1709,12 +1699,12 @@ output$clusterPlot <- renderPlotly({
             testTab <- testTabInput %>%
               group_by(drug) %>%
               nest()
-            res <- mutate(testTab, model = map(data, ~ aov(lm(viab ~ status, .)))) %>%
+            res <- mutate(testTab, model = map(data, ~ stats::aov(stats::lm(viab ~ status, .)))) %>%
               mutate(out = map(model, broom::tidy)) %>%
               unnest(out) %>%
               ungroup() %>%
               filter(term == "status") %>%
-              mutate(adjusted.p = p.adjust(p.value, method = "BH")) %>%
+              mutate(adjusted.p = stats::p.adjust(p.value, method = "BH")) %>%
               select(drug, statistic, p.value, adjusted.p) %>%
               arrange(p.value)
           }
@@ -1742,12 +1732,12 @@ output$clusterPlot <- renderPlotly({
       if (!is.null(testRes())) {
         testRes() %>%
           mutate_if(is.numeric, formatC, digits = 2, format = "e") %>%
-          datatable(selection = "single", options = list(dom = "tip", pageLength = 6))
+          DT::datatable(selection = "single", options = list(dom = "tip", pageLength = 6))
       }
     })
 
     # boxplot for the t-Test panel
-    output$diffPlot <- renderPlotly({
+    output$diffPlot <- plotly::renderPlotly({
 
       if (!is.null(testInput()) && !is.null(input$seleFactor)) {
         plotTab <- testInput()
@@ -1784,7 +1774,7 @@ output$clusterPlot <- renderPlotly({
                   text = element_text(size = 15))
 
           # hide outliers in the boxplot
-          p <- plotly_build(p)
+          p <- plotly::plotly_build(p)
           p$x$data[[1]]$marker$opacity <- 0
           p$x$data[[2]]$marker$opacity <- 0
 
@@ -1805,8 +1795,8 @@ output$clusterPlot <- renderPlotly({
                   text = element_text(size = 15))
         }
 
-        ggplotly(p) %>%
-          config(displayModeBar = FALSE)
+        plotly::ggplotly(p) %>%
+          plotly::config(displayModeBar = FALSE)
       }
     })
 
@@ -2217,7 +2207,7 @@ output$clusterPlot <- renderPlotly({
           estimate <- if (input$combHypothesisTest == "t") {
             mean(first) - mean(second)
           } else {
-            median(first) - median(second)
+            stats::median(first) - stats::median(second)
           }
 
           tibble::tibble(
@@ -2232,7 +2222,7 @@ output$clusterPlot <- renderPlotly({
 
         results %>%
           dplyr::mutate(
-            adjusted.p = p.adjust(p.value, method = "BH")
+            adjusted.p = stats::p.adjust(p.value, method = "BH")
           ) %>%
           dplyr::arrange(p.value)
       }, error = function(e) {
@@ -2277,7 +2267,7 @@ output$clusterPlot <- renderPlotly({
         )
     })
 
-    output$combHypothesisPlot <- renderPlotly({
+    output$combHypothesisPlot <- plotly::renderPlotly({
       data <- tryCatch(combHypothesisData(), error = function(e) NULL)
       if (is.null(data) || nrow(data) == 0) {
         return(NULL)
@@ -2379,7 +2369,7 @@ output$clusterPlot <- renderPlotly({
     ####7.5 Outputs and Plots####
 
     # Dose Response Curve plot
-    output$doseCurvPlot <- renderPlotly({
+    output$doseCurvPlot <- plotly::renderPlotly({
 
       req(screenData_combine(), length(selectedDrug$drugB) == 1,
           length(selectedDrug$drugC) == 1)
@@ -2422,23 +2412,23 @@ output$clusterPlot <- renderPlotly({
               legend.position = "top") +
         ylim(c(0, 1.5)) +
         xlab(paste0("Log concentration of ", drugB)) +
-        scale_color_manual(values = brewer.pal(name ="Set1", 9)[c(2, 3, 5, 4)]) +
+        scale_color_manual(values = RColorBrewer::brewer.pal(name ="Set1", 9)[c(2, 3, 5, 4)]) +
         scale_linetype_manual(values = c(rep("solid", 3), "dashed"))
 
       # Convert to plotly for rendering
-      ggplotly(rv$g1) %>%
-        layout(legend = list(orientation = 'h',
+      plotly::ggplotly(rv$g1) %>%
+        plotly::layout(legend = list(orientation = 'h',
                              x = 0.5, xanchor = 'center',
                              y = 1, yanchor = 'bottom',
                              ncol = 2,
                              title = "",
                              font = list(size = 18))) %>%
-        config(displayModeBar = FALSE)
+        plotly::config(displayModeBar = FALSE)
 
     })
 
     # Scatter Plot
-    output$scatterPlot <- renderPlotly({
+    output$scatterPlot <- plotly::renderPlotly({
 
       req(screenData_combine(), length(selectedDrug$drugB) == 1,
           length(selectedDrug$drugC) == 1)
@@ -2470,13 +2460,13 @@ output$clusterPlot <- renderPlotly({
                  label= "synergy", size = 4, alpha = 0.4) +
         guides(col = FALSE)
 
-      ggplotly(rv$g2) %>%
-        config(displayModeBar = FALSE)
+      plotly::ggplotly(rv$g2) %>%
+        plotly::config(displayModeBar = FALSE)
 
     })
 
     # Box Plot
-    output$ciBoxplot <- renderPlotly({
+    output$ciBoxplot <- plotly::renderPlotly({
 
       req(screenData_combine(), length(selectedDrug$drugB) == 1,
           length(selectedDrug$drugC) == 1)
@@ -2501,8 +2491,8 @@ output$clusterPlot <- renderPlotly({
         xlab(paste0("Concentration of ", drugB)) +
         ylab(paste0("Combination index"))
 
-      ggplotly(rv$g3) %>%
-        config(displayModeBar = FALSE)
+      plotly::ggplotly(rv$g3) %>%
+        plotly::config(displayModeBar = FALSE)
     })
 
     # Download PDF functionality
@@ -2667,7 +2657,7 @@ output$clusterPlot <- renderPlotly({
         summarise(groupScore = if (input$rankSummary == "mean") {
           mean(.data[[scoreCol]], na.rm = TRUE)
         } else {
-          median(.data[[scoreCol]], na.rm = TRUE)
+          stats::median(.data[[scoreCol]], na.rm = TRUE)
         }, .groups = "drop")
 
       sampleScores <- data %>%
@@ -2689,7 +2679,7 @@ output$clusterPlot <- renderPlotly({
 
     ####8.5 Outputs and Plots####
 
-    output$rankWaterfall <- renderPlotly({
+    output$rankWaterfall <- plotly::renderPlotly({
       req(rankData())
       df <- rankData() %>% mutate(drug = factor(drug, levels = unique(drug)))
       p <- ggplot(df, aes(x = drug, y = diff, fill = diff > 0)) +
@@ -2701,7 +2691,7 @@ output$clusterPlot <- renderPlotly({
              title = paste0("Waterfall ranking for sample ", input$rankSampleID),
              subtitle = if (input$rankGroup == "All samples") "Compared to global summary" else paste0("Compared to ", input$rankGroup, " summary")) +
         theme_minimal()
-      ggplotly(p) %>% config(displayModeBar = FALSE)
+      plotly::ggplotly(p) %>% plotly::config(displayModeBar = FALSE)
     })
 
     output$rankTable <- DT::renderDT({

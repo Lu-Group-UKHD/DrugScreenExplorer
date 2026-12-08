@@ -8,7 +8,6 @@
 #' @param topN an integer value or NULL, indicating how many plates should be
 #' included in the plot If NULL, all the plates are included
 #' @param ifLog10 a logical value, whether to perform log10 transformation
-#' @import dplyr ggplot2
 #' @return a ggplot object
 #' @export plotRawCount
 #' @examples

@@ -19,7 +19,6 @@
 #' used as batch identifiers automatically.
 #' @return This function creates a tab-separated values (tsv) file in the
 #' working directory.
-#' @import tibble dplyr readr
 #' @export
 #' @examples
 #' # create a template for plate annotation file

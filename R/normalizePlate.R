@@ -24,7 +24,6 @@
 #' @param bySample a logical value, indicates whether normalized the viability
 #' by sample rather than by plate.
 #' This is for the situation that multiple samples are on the same plate.
-#' @import dplyr tibble checkmate
 #' @export
 #' @return
 #' This function will add one column, \code{normVal}, which is the normalized
@@ -43,8 +42,8 @@
 #'                          plateAnnotationFile = plateFile,
 #'                          wellAnnotationFile = wellFile,
 #'                          rowRange = c(3,18),
-#'                          colRange = 2,
-#'                          sep = '[;\t]',
+#'                          colRange = c(2,25),
+#'                          sep = ';',
 #'                          negWell = c('DMSO','PBS'),
 #'                          posWell = c(),
 #'                          normalization = FALSE)

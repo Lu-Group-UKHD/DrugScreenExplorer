@@ -40,8 +40,8 @@
 #'                          plateAnnotationFile = plateFile,
 #'                          wellAnnotationFile = wellFile,
 #'                          normalization = TRUE,
-#'                          rowRange = c(3,18), colRange = 2,
-#'                          sep = '[;\t]', commaAsDecimal = FALSE,
+#'                          rowRange = c(3,18), colRange = c(2,25),
+#'                          sep = ';', commaAsDecimal = FALSE,
 #'                          negWell = c('DMSO','PBS'))
 #'
 #' plotDoseResponse(screenData,

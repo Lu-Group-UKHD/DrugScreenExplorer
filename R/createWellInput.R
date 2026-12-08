@@ -19,7 +19,6 @@
 #' each sample in the screen. The default value is 1.
 #' @return This function creates a tab-separated values (tsv) file in the
 #' working directory.
-#' @import tibble dplyr
 #' @export
 #' @examples
 #' # create a template for well annotation file

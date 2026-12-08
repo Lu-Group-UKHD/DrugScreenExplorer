@@ -44,7 +44,6 @@
 #' @param exclude a list of samples that should be excluded when performing
 #' edge effect correction
 #' @export
-#' @import dplyr
 #' @return This function will add one column, \code{normVal.cor}, which is the
 #' normalized viability corrected for incubation/edge effect, to the input data
 #' frame.

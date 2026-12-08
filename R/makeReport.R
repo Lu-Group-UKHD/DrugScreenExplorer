@@ -15,8 +15,9 @@
 #' @param ifPlatePlot Logical; if \code{TRUE}, the report includes plate-level
 #' heatmap plots. Note that enabling heatmap plotting can significantly increase
 #' rendering time for large datasets. Default is \code{FALSE}.
+#' @param reportDate Date; automatically annotates the date of the report's
+#' generation. Otherwise, a user specified date can be provided.
 #' @export makeReport
-#' @import BiocStyle tidyr dplyr gridExtra ggplot2  tools
 #' @return An HTML report named \code{report.html} created within a subdirectory
 #' named \code{report} inside the specified (or default) directory.
 #' @examples
@@ -47,11 +48,13 @@ makeReport <- function(screenData,
   checkmate::assert_string(author)
   checkmate::assert_logical(ifPlatePlot, len = 1)
   checkmate::assert_date(reportDate, len = 1)
-  report_dir <- normalizePath(file.path(dir, paste0("report_", reportDate)),
-                              winslash = "/", mustWork = FALSE)
+  report_dir <- fs::path_abs(file.path(dir, paste0("report_", reportDate)))
   # Create the report directory if it doesn't exist
-  dir.create(file.path(report_dir, "plots"), recursive = TRUE,
-             showWarnings = FALSE)
+  plots_dir <- file.path(report_dir, "plots")
+  if (!dir.create(plots_dir, recursive = TRUE, showWarnings = FALSE) &&
+      !dir.exists(plots_dir)) {
+    stop("Could not create report output directory: ", plots_dir)
+  }
   # save the screenData object to a file in report directory
   saveRDS(screenData, file = file.path(report_dir, "screenData.rds"),
           compress = TRUE)

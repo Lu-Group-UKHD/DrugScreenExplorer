@@ -31,7 +31,6 @@
 #' edge effect correction. Both plate file names or sampleIDs can be used as
 #' identifiers.
 #' @export
-#' @import dplyr
 #' @return This function will add one column, \code{edgeFactor}, which is the
 #' estimated incubation or edge effect, to the input data frame.
 #' @examples

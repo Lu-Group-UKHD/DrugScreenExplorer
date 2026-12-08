@@ -1,8 +1,9 @@
 
 #' @importFrom ggplot2 ggplot aes geom_point scale_size_continuous facet_grid
-#' xlab ylab ggtitle labs guides theme unit element_text element_blank margin
-#' aes_string guide_legend scale_size scale_fill_gradient2 scale_colour_gradientn
-#' scale_fill_gradientn scale_fill_stepsn guide_coloursteps
+#'   xlab ylab ggtitle labs guides theme unit element_text element_blank margin
+#'   aes_string guide_legend scale_size scale_fill_gradient2
+#'   scale_colour_gradientn scale_fill_gradientn scale_fill_stepsn
+#'   guide_coloursteps
 #' @importFrom ggrepel geom_label_repel geom_text_repel
 #' @importFrom dplyr mutate %>% group_split n select
 
@@ -469,13 +470,13 @@ plot_synergyscreen <- function(x,
 }
 
 #Small help function to estimate the number of columns for dataframes automatically. 
-findColumnCount <- function(raw_dir_path, sep, skip = 0) {
+findColumnCount <- function(raw_dir_path, sep) {
   # Determine files in path
   files <- list.files(raw_dir_path, full.names = TRUE, recursive = TRUE)
   # Read the first file in the directory
   first_file <- files[1]
   # Extract the first line of the file
-  first_line <- readLines(first_file, n = 1, skip = skip)
+  first_line <- readLines(first_file, n = 1)
   # Split the line by the specified separator and count the number of columns
   num_columns <- length(strsplit(first_line, sep)[[1]])
   # Return the number of columns

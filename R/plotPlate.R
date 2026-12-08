@@ -35,7 +35,6 @@
 #' @param nrow the number of rows in a pdf page. Default number is 3.
 #' @param width the width of the page, in points
 #' @param height the height of the page, in points
-#' @import ggplot2 dplyr
 #' @export
 #' @return If the argument \code{pdfName = NULL}, this function returns a list
 #' of ggplot objects and each object is a heatmap for each plate. If a file

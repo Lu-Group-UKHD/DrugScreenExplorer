@@ -57,7 +57,6 @@
 #' @param bySample a logical value, indicates whether to normalize the viability
 #' by sample rather than by plate. This is for situations where multiple samples
 #' are on the same plate.
-#' @import tibble dplyr readr stringr tools
 #' @importFrom stringr str_detect
 #' @export
 #' @return A data frame with each row represent a well on a plate and the
@@ -87,8 +86,8 @@
 #' screenData <- readScreen(rawDir = rawFolder,
 #'                         plateAnnotationFile = plateFile,
 #'                         wellAnnotationFile = wellFile,
-#'                         rowRange = c(3,18), colRange = 2,
-#'                         sep = '[;\t]', commaAsDecimal = FALSE,
+#'                         rowRange = c(3,18), colRange = c(2,25),
+#'                         sep = ';', commaAsDecimal = FALSE,
 #'                         negWell = c('DMSO','PBS'), posWell = c())
 #'
 #' # Example with combined data
@@ -102,7 +101,7 @@
 #'                          plateAnnotationFile = plateFile,
 #'                          wellAnnotationFile = wellFile,
 #'                          rowRange = c(7, 22),
-#'                          colRange = 2,
+#'                          colRange = c(2,25),
 #'                          sep = ',', commaAsDecimal = FALSE,
 #'                          negWell = c("DMSO_DMSO"),
 #'                          posWell = c())
@@ -131,7 +130,7 @@ readScreen <- function(rawDir,
   checkmate::assert_file_exists(plateAnnotationFile, access = "r")
   checkmate::assert_character(wellAnnotationFile, len = 1, any.missing = FALSE)
   checkmate::assert_file_exists(wellAnnotationFile, access = "r")
-  checkmate::assert_character(sep, len = 1, any.missing = FALSE)
+  checkmate::assert_character(sep, any.missing = FALSE)
   checkmate::assert_logical(setManualRanges, len = 1, any.missing = FALSE)
   if (setManualRanges) {
     checkmate::assert_integerish(rowRange, len = 2, lower = 1,

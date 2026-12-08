@@ -30,7 +30,6 @@
 #' returned in columns named after each type. (default is "DSS2")
 #' @param dssThreshold, threshold for DSS score calculation provided as a percentage. Should be a numeric value between 0 and 100. (default is 10)
 #' @export
-#' @import  tidyr
 #' @importFrom dr4pl dr4pl
 #'
 #' @return The following columns will be added to the input data frame depending

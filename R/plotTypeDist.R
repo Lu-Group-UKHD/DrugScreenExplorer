@@ -17,7 +17,6 @@
 #' If not specified, a list containing the ggplot objects will be returned.
 #' Default is NULL.
 #' @export plotTypeDist
-#' @import ggplot2 dplyr
 #' @return If the argument \code{pdfName = NULL}, this function returns a
 #' list of ggplot objects. If a file name is specified \
 #' for the \code{pdfName} argument, a pdf file that contains the plots will
