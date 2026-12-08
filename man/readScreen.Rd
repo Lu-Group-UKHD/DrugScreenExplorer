@@ -8,7 +8,7 @@ readScreen(
   rawDir,
   plateAnnotationFile,
   wellAnnotationFile,
-  sep,
+  sep = ";",
   setManualRanges = FALSE,
   rowRange = NULL,
   colRange = NULL,
@@ -33,23 +33,25 @@ the plate annotation file.}
 well annotation file.}
 
 \item{sep}{a character string specifying the delimiters for extracting values
-in the text file.
-A regular expression can be used. The default value is using either tab or
-semicolon as delimiter.}
+in the text file. If automatic parsing is used, the function will automatically
+detect the delimiters. The default value is a semicolon (";").}
 
-\item{rowRange}{either an integer vector with length of two or an integer
-value.
-If it's an vector, it should specify the range of the lines that contain
-the actual values.
-If it's an integer values, only the starting line is indicated and the end
-line is the end of the file.}
+\item{setManualRanges}{a logical value, whether to manually set the row and
+column ranges for extracting the actual values from the raw data files.
+The default value is \code{FALSE}. If \code{TRUE}, the user MUST provide the
+row and column ranges using the \code{rowRange} and \code{colRange} arguments.}
 
-\item{colRange}{either an integer vector with length of two or an integer
-value.
-If it's an vector, it should specify the range of the columns (separated by
-delimiters) that contain the actual values.
-If it's an integer, only the starting column is indicated and the end column
-is the last column in the file.}
+\item{rowRange}{a numeric vector of length two, specifying the range of the
+rows (separated by delimiters) that contain the actual values in the raw data
+files. The default value is NULL, which means the function will automatically
+detect the row range. If the user wants to manually set the row range, they
+can provide a numeric vector of length two, indicating the starting and ending
+rows of the actual values.}
+
+\item{colRange}{a numeric vector of length one or two, specifying the range
+of the columns (separated by delimiters) that contain the actual values in
+the raw data files. The default value is NULL, which means the function will
+automatically detect the column range.}
 
 \item{negWell}{a character vector or a character string of well IDs or drug
 names (if the 'name' column is present in well annotation), which specifies
@@ -72,11 +74,11 @@ measurement on a plate and the median measurement of the positive controls
 on that plate by the difference between the median measurement of negative
 controls and positive controls on that well. The default value is 'negatives'.}
 
-\item{discardLayer}{an integer values. To avoid the impact of incubation
+\item{discardLayer}{an integer value. To avoid the impact of incubation
 effect on the negative controls, a certain number of the exterior wells on
 the plate can be ignored when summarising the measurement of controls.
-0 means do not discard any control wells. A value above zero indicates
-the \code{N} layers of wells on the edge should be discarded.}
+0 means do not discard any wells. A value above zero indicates
+\code{N} layers of wells from the edge should be discarded.}
 
 \item{commaAsDecimal}{a logical value, whether commas is used as decimal
 in the input data. Default is FALSE.}
@@ -84,7 +86,7 @@ in the input data. Default is FALSE.}
 \item{allowNA}{a logical value, whether to allow NA (missing or empty) values
 in the input data. Default is FALSE.}
 
-\item{bySample}{a logic value, indicates whether to normalize the viability
+\item{bySample}{a logical value, indicates whether to normalize the viability
 by sample rather than by plate. This is for situations where multiple samples
 are on the same plate.}
 }
@@ -122,8 +124,8 @@ wellFile  <- system.file('testData/wellAnno/wellAnno.tsv',
 screenData <- readScreen(rawDir = rawFolder,
                         plateAnnotationFile = plateFile,
                         wellAnnotationFile = wellFile,
-                        rowRange = c(3,18), colRange = 2,
-                        sep = '[;\t]', commaAsDecimal = FALSE,
+                        rowRange = c(3,18), colRange = c(2,25),
+                        sep = ';', commaAsDecimal = FALSE,
                         negWell = c('DMSO','PBS'), posWell = c())
 
 # Example with combined data
@@ -137,7 +139,7 @@ screenData <- readScreen(rawDir = rawFolder,
                          plateAnnotationFile = plateFile,
                          wellAnnotationFile = wellFile,
                          rowRange = c(7, 22),
-                         colRange = 2,
+                         colRange = c(2,25),
                          sep = ',', commaAsDecimal = FALSE,
                          negWell = c("DMSO_DMSO"),
                          posWell = c())

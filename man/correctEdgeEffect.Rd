@@ -41,7 +41,9 @@ The default value is 0, means no sample wells are used. If the value n >= 1,
 the n lowest concentrations will be used.}
 
 \item{span}{a numeric value. The span parameter for \code{loess} method,
-which controls the degree of smoothing.}
+which controls the degree of smoothing. Values are typically between 0 and 1, 
+though values larger than 1 are accepted, the larger the value, the smoother 
+the fitted curve. The default value is 1.}
 
 \item{correctMethod}{a character string specifying the method used for
 adjusting the edge effect. Currently two methods 'bliss' and 'linear' are
@@ -50,7 +52,7 @@ If \code{bliss} is selected, the corrected values are simply the normalized
 signal intensity values divided by the estimated incubation/edge effect
 intensity.
 If \code{linear} is selected, the correction process will be smoothed by a
-linear function depends on the original normalized signal intensity. This
+linear function depending on the original normalized signal intensity. This
 option is suitable for the situation when the edge effect is very strong
 and results in instability in the correction process.}
 
@@ -63,7 +65,7 @@ normalized viability corrected for incubation/edge effect, to the input data
 frame.
 }
 \description{
-This function subtract the incubation (or edge) effect from the observed
+This function subtracts the incubation (or edge) effect from the observed
 signal intensity to recover the true signal intensity. If the incubation
 effect has already been estimated by \code{fitEdgeEffect()} function,
 the values in the edgeFactor column will be used. Otherwise, this function

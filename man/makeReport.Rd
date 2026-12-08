@@ -10,7 +10,8 @@ makeReport(
   showCode = FALSE,
   title = "Report for my drug screening project",
   author = "Author Name",
-  ifPlatePlot = FALSE
+  ifPlatePlot = FALSE,
+  reportDate = Sys.Date()
 )
 }
 \arguments{
@@ -31,6 +32,9 @@ underlying R code. Default is \code{FALSE}.}
 \item{ifPlatePlot}{Logical; if \code{TRUE}, the report includes plate-level
 heatmap plots. Note that enabling heatmap plotting can significantly increase
 rendering time for large datasets. Default is \code{FALSE}.}
+
+\item{reportDate}{Date; automatically annotates the date of the report's
+generation. Otherwise, a user specified date can be provided.}
 }
 \value{
 An HTML report named \code{report.html} created within a subdirectory

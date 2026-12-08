@@ -22,7 +22,7 @@ the columns `sampleID`, `drug`, `wellType`, and a score column such as
 
 \item{score}{Character string naming the score to rank by.}
 
-\item{sampleID}{Character string identifying the sample to compare against.}
+\item{sampleID}{Character string identifying the sample used for comparison.}
 
 \item{group}{Character string naming the grouping variable to compare within.
 Use `"All samples"` for global comparison.}
@@ -43,8 +43,7 @@ If `plot = TRUE`, a list with components `rankData` and `plot`.
   Otherwise, a data frame containing the ranked results.
 }
 \description{
-This function reproduces the logic used in the Shiny server for the
-"Drug Effect Ranking" panel. It compares a selected sample's drug score to
+This function compares a selected sample's drug score to
 the summary score for a chosen group and returns the ranked drugs, along with
 a waterfall-style graph.
 }

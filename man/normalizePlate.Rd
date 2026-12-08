@@ -24,7 +24,7 @@ If 'NPI', a 'normalized percent inhibition (NPI)' is applied in a per-plate
 basis.
 NPI measures the extent to which the signal of interest is diminished
 compared to a positive control:
-\eqn{x_{normalized} = (x - Median(x_{pos}))/(Median(x_{neg}) - Median(x_{pos}))}.
+\eqn{x_{normalized} = (x - Median(x_{pos}))/(Median(x_{neg}) - Median(x_{pos}))}. # nolint
 The default value is 'negatives'.}
 
 \item{discardLayer}{an integer value. To avoid the impact of incubation
@@ -43,10 +43,11 @@ viability based on user-specified normalization method, to the input
 data.frame.
 }
 \description{
-This function calculates the percent inhibition or normalized viability values
+This function calculates the normalized viability values
 for each plate based on the control wells on the same plate.
 }
 \examples{
+
 rawFolder <- system.file('testData/rawData',
                           package = 'DrugScreenExplorer')
 plateFile <- system.file('testData/plateAnno/plateAnno.tsv',
@@ -58,8 +59,8 @@ screenData <- readScreen(rawDir = rawFolder,
                          plateAnnotationFile = plateFile,
                          wellAnnotationFile = wellFile,
                          rowRange = c(3,18),
-                         colRange = 2,
-                         sep = '[;\t]',
+                         colRange = c(2,25),
+                         sep = ';',
                          negWell = c('DMSO','PBS'),
                          posWell = c(),
                          normalization = FALSE)

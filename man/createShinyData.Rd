@@ -13,7 +13,8 @@ createShinyData(
 )
 }
 \arguments{
-\item{rawDir}{a character string specifying the location of the raw data folder.}
+\item{rawDir}{a character string specifying the location of the raw data
+folder.}
 
 \item{plateAnnotationFile}{a character string specifying the location of the
 plate annotation file.}
@@ -37,8 +38,8 @@ of file copying operations.
 \description{
 This function prepares the data used in the Shiny Application. It gathers raw
 data files, plate annotation, and well annotation files, organizes them into
-a specific directory structure within a temporary location, and then compresses
-this structure into a zip archive.
+a specific directory structure within a temporary location, and then
+compresses this structure into a zip archive.
 }
 \examples{
 rawFolder <- system.file('testData/rawData',

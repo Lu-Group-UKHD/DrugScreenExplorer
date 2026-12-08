@@ -7,7 +7,8 @@
 createPlateInput(rawDir, file, entries = c(), batchAsFolder = FALSE)
 }
 \arguments{
-\item{rawDir}{a character string specifying the directory of the raw data folder}
+\item{rawDir}{a character string specifying the directory of the raw
+data folder}
 
 \item{file}{the output file name and path for the plate annotation file}
 
@@ -20,8 +21,8 @@ The default value is \code{FALSE}. If \code{TRUE}, the folder names will be
 used as batch identifiers automatically.}
 }
 \value{
-This function creates a tab-separated values (tsv) file in the working
-directory.
+This function creates a tab-separated values (tsv) file in the
+working directory.
 }
 \description{
 This function creates a tab-separated values (tsv) file required for

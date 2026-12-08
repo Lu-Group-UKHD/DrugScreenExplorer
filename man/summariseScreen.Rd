@@ -23,10 +23,10 @@ the method to summarize the drug effects.
  The average method calculates the average drug effect across all concentrations.
  The AUC method calculates the normalized area under the dose-response curve
  using the trapezoidal method.
- The IC50 method fits a robust four-parameter log-logistic model using
- the dr4pl package and returns the IC50/EC50 score and the area under the
- fitted sigmoid curve. You can use multiple methods simultaneously by
- specifying a vector of method names.}
+the IC50 method fits a robust four-parameter log-logistic model using
+the dr4pl package and returns the IC50/EC50 score and the area under the
+fitted sigmoid curve. You can use multiple methods simultaneously by
+specifying a vector of method names.}
 
 \item{minConc, }{lower bound of concentrations for the integration of area
 under curve. Used for method = "IC50". See \code{sumIC50()}.}
@@ -34,7 +34,10 @@ under curve. Used for method = "IC50". See \code{sumIC50()}.}
 \item{maxConc, }{upper bound of concentrations for the integration of area
 under curve. Used for method = "IC50". See \code{sumIC50()}.}
 
-\item{dssType, }{type of DSS score to calculate. Options are "DSS1", "DSS2", and "DSS3". (default is "DSS2")}
+\item{dssType, }{type or types of DSS score to calculate. Options are
+"DSS1", "DSS2", "DSS3", or "all". Multiple types may be supplied. A single
+type is returned in the historical \code{DSS} column; multiple types are
+returned in columns named after each type. (default is "DSS2")}
 
 \item{dssThreshold, }{threshold for DSS score calculation provided as a percentage. Should be a numeric value between 0 and 100. (default is 10)}
 }
@@ -62,12 +65,14 @@ values will be set to NA.
 
 If \code{method = 'DSS'}
 
-\item{DSS}{the drug sensitivity score calculated based on the viability and concentration values.
-The DSS1 score is a normalized version of the AUC that will only consider the drug effect above a 
-a user-defined threshold. The DSS score is calculated using the \code{calcDSS()} function. The DSS2
-score is further normalized by comparing the DSS1 score to the maximum possible AUC for the given 
-concentration range. The DSS3 score is a modified version of the DSS2 score that takes into 
-account the slope of the dose-response curve.}
+\item{DSS}{the drug sensitivity score calculated based on the viability
+and concentration values. The DSS1 score is a normalized version of the
+AUC that will only consider the drug effect above a user-defined threshold.
+The DSS score is calculated using the \code{calcDSS()} function. The DSS2
+score is further normalized by comparing the DSS1 score to the maximum
+possible AUC for the given concentration range. The DSS3 score is a
+modified version of the DSS2 score that takes into account the slope
+of the dose-response curve.}
 
 
 
