@@ -20,7 +20,11 @@ library(knitr)
 library(kableExtra)
 library(gridExtra)
 library(DrugScreenExplorer)
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(purrr)
+library(tibble)
+library(tidyr)
 #read in data, will not show.
 screenData <- readRDS("screenData.rds")
 ```

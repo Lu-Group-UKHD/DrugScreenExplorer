@@ -14,7 +14,11 @@ options(shiny.error = function() {
 
 # library(shinyr)
 library(shiny)
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(purrr)
+library(tibble)
+library(tidyr)
 library(pheatmap)
 library(RColorBrewer)
 library(plotly)
@@ -145,9 +149,7 @@ ui <- navbarPage(
                # uiOutput("ifCorCheck"))
              ),
 
-             mainPanel(tags$style(type="text/css",
-                                  ".shiny-output-error { visibility: hidden; }",
-                                  ".shiny-output-error:before { visibility: hidden; }"),
+             mainPanel(
                        plotlyOutput("plateHeatmap", width = 800, height = 400),
                        column(dataTableOutput("infoTab"), width = 4),
                        column(plotlyOutput("detailPlot", width = 400, height = 300),
@@ -874,8 +876,13 @@ server <- function(input, output, session) {
   filteredData <- reactive({
     req(infoTableRaw())
     selRows <- input$sampleInfo_rows_all
-    selectedPlates <- as.character(infoTableRaw()[selRows, ] %>%
-                                     pull(fileName))
+    if (is.null(selRows) || length(selRows) == 0) {
+      selectedPlates <- infoTableRaw() %>%
+        pull(fileName)
+    } else {
+      selectedPlates <- as.character(infoTableRaw()[selRows, ] %>%
+                                       pull(fileName))
+    }
     dataNew <- filter(screenData(), fileName %in% selectedPlates)
     dataNew
   })
@@ -894,8 +901,9 @@ server <- function(input, output, session) {
   # sample selection
   output$sampleSeleBox <- renderUI({
 
-    req(input$selePatient)
-    if (all(c("patientID", "sampleID") %in% colnames(filteredData()))) {
+    if ("patientID" %in% colnames(filteredData()) &&
+        "sampleID" %in% colnames(filteredData())) {
+      req(input$selePatient)
       sampleIDs <- unique(filter(filteredData(),
                                  patientID == input$selePatient)$sampleID)
     } else if ("sampleID" %in% colnames(filteredData())) {
@@ -915,8 +923,8 @@ server <- function(input, output, session) {
   # plate selection
   output$plateSeleBox <- renderUI({
 
-    req(input$seleSample)
-    if ("sampleID" %in% colnames(filteredData())) {
+    if ("sampleID" %in% colnames(filteredData()) &&
+        !is.null(input$seleSample)) {
       plateIDs <- unique(filter(filteredData(),
                                 sampleID == input$seleSample)$fileName)
     } else {
@@ -970,7 +978,7 @@ server <- function(input, output, session) {
 
   plotTab <- reactive({
 
-    req(input$selePlate)
+    req(input$selePlate, input$ifNorm)
     ## Function to generate an ordered row IDs based on the number of rows
     genRowIDs <- function(x) {
       c(paste0(LETTERS, 0),
@@ -990,6 +998,7 @@ server <- function(input, output, session) {
     matPlate <- filter(filteredData(), fileName == input$selePlate) %>%
       mutate(rowID = factor(rowID, levels = rev(rowSeq))) %>%
       mutate(colID = factor(colID, levels = colSeq))
+    req(nrow(matPlate) > 0)
 
     if (input$ifNorm == "viability") {
       matPlate <- mutate(matPlate, val = normVal)
@@ -1000,6 +1009,8 @@ server <- function(input, output, session) {
     } else if (input$ifNorm == "z-score") {
       matPlate <- mutate(matPlate, val = (value - mean(value)) / sd(value))
     }
+
+    req("val" %in% names(matPlate), nrow(matPlate) > 0)
 
     if (!is.null(input$ifCensor) && input$ifCensor) {
       matPlate <-
@@ -1015,8 +1026,10 @@ server <- function(input, output, session) {
   # plot the heatmap
   output$plateHeatmap <- renderPlotly({
 
-    req(input$selePlate)
-    p <- ggplot(plotTab(),
+    req(input$selePlate, input$ifNorm)
+    data <- plotTab()
+    req(nrow(data) > 0, "val" %in% names(data))
+    p <- ggplot(data,
                 aes(x = colID, y = rowID, fill = val)) +
       geom_tile(color = "gray", size = 3) +
       scale_fill_viridis_c() +
@@ -1051,14 +1064,17 @@ server <- function(input, output, session) {
                                    name = input$ifNorm)
     }
 
-    ggplotly(p) %>%
-      config(displayModeBar = FALSE)
+    plot <- ggplotly(p, source = "A")
+    plot <- plotly::event_register(plot, "plotly_click")
+    plotly::config(plot, displayModeBar = FALSE)
   })
 
   ## a table for selected plate and well information
   output$infoTab <- renderDataTable({
 
-    s <- event_data("plotly_click")
+    s <- input$plateHeatmap_click
+    req(!is.null(s), !is.null(s$x), !is.null(s$y),
+        length(s$x) > 0, length(s$y) > 0)
     # Add potential interesting columns that may or may not exist
 
     addCol <- intersect(c("drug", "drug2", "wellType", "concentration",
@@ -1085,7 +1101,9 @@ server <- function(input, output, session) {
     if (any(!c("drug", "concentration") %in% colnames(plotTab()))) {
       NULL
     } else {
-      s <- event_data("plotly_click")
+      s <- input$plateHeatmap_click
+      req(!is.null(s), !is.null(s$x), !is.null(s$y),
+          length(s$x) > 0, length(s$y) > 0)
       drugName <- unique(filter(plotTab(),
                                 rowID == levels(plotTab()$rowID)[s$y],
                                 colID == levels(plotTab()$colID)[s$x])$drug)
@@ -1109,7 +1127,9 @@ server <- function(input, output, session) {
 
     } else {
 
-      s <- event_data("plotly_click")
+      s <- input$plateHeatmap_click
+      req(!is.null(s), !is.null(s$x), !is.null(s$y),
+          length(s$x) > 0, length(s$y) > 0)
 
       if (!ifDrug2()) {
         drugName <- unique(filter(plotTab(),
