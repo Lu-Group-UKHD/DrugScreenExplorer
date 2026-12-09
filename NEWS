@@ -1,2 +1,2 @@
-Version 0.99.0
-Submitted to bioconductor
+# Version 0.99.1
+* Initial release / submission to Bioconductor. This version is functional and has been tested on a variety of datasets. It is ready for use by the community, but may have some bugs or missing features. Please report any issues to the package maintainer.
