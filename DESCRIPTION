@@ -52,7 +52,8 @@ Suggests:
     bayesynergy,
     knitr,
     rmarkdown,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    xfun
 VignetteBuilder: knitr
 biocViews: Software, CellBasedAssays, DataImport, Regression,
     Pharmacogenetics, Pharmacogenomics, Normalization, Preprocessing,
