@@ -229,7 +229,8 @@ wellFile  <- system.file("testData/wellAnno/wellAnno.tsv",
 screenData <- readScreen(rawDir = rawFolder, 
                          plateAnnotationFile = plateFile,
                          wellAnnotationFile = wellFile, 
-                         negWell <- c("DMSO","PBS"), posWell = c())
+                         negWell = c("DMSO","PBS"), 
+                         posWell = c())
 head(screenData)
 
 ```
@@ -270,7 +271,7 @@ screenData <- readScreen(
                           wellAnnotationFile = wellFile,
                           negWell = c("DMSO", "PBS"),
                           posWell = c(),
-                          normalization = TRUE, 
+                          normalization = TRUE,
                           method = "negatives"
                         )
 head(screenData %>% 
@@ -294,10 +295,9 @@ be two separated steps.
 #disable normalization by setting "normalization = FALSE"
 screenData <- readScreen(rawDir = rawFolder, plateAnnotationFile = plateFile,
                          wellAnnotationFile = wellFile, 
-                         rowRange = c(3,18), 
-                         colRange = 2, 
-                         sep = "[;\t]",
-                         negWell <- c("DMSO","PBS"), posWell = c(),
+                         rowRange = c(3, 18), 
+                         colRange = c(2, 25), 
+                         negWell = c("DMSO","PBS"), posWell = c(),
                          normalization = FALSE)
 ```
 
@@ -538,9 +538,8 @@ rawFolder <- system.file("testData/rawDataCombine",
 screenData <- readScreen(rawDir = rawFolder, 
                          plateAnnotationFile = plateFile,
                          wellAnnotationFile = wellFile, 
-                         rowRange = c(7, 22), colRange = 2, 
-                         sep = ",",
-                         negWell = c("DMSO_DMSO"), posWell = c(),
+                         negWell = c("DMSO"), 
+                         posWell = c(),
                          normalization = TRUE)
 head(screenData)
 
