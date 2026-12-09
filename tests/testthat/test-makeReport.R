@@ -7,13 +7,18 @@ dir.create(test_output_dir)
 #Ensure folder is deletect upon closure
 on.exit(unlink(test_output_dir, recursive = TRUE), add = TRUE)
 
-makeReport(
-  screenData = screenData_norm,
-  dir = test_output_dir,
-  title = "Test Report",
-  author = "F Hyde",
-  reportDate = as.Date("2026-01-01")
-)
+local({
+  original_wd <- setwd(test_output_dir)
+  on.exit(setwd(original_wd), add = TRUE)
+
+  makeReport(
+    screenData = screenData_norm,
+    dir = ".",
+    title = "Test Report",
+    author = "F Hyde",
+    reportDate = as.Date("2026-01-01")
+  )
+})
 
 # Input validations working
 test_that(

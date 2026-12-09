@@ -520,11 +520,11 @@ calcAUC <- function(value, conc, viabCut = NULL) {
 ####----readScreen_Functions-----#### 
 #Read plate annotation file, check present columns. 
 readPlateAnno <- function(filePath, deciMark){
-  sampleAnno <- read_delim(
+  sampleAnno <- readr::read_delim(
     filePath,
     delim = "\t",
-    locale = locale(decimal_mark = deciMark),
-    col_types = cols()
+    locale = readr::locale(decimal_mark = deciMark),
+    col_types = readr::cols()
   )
   # Ensure columns are present
   if (!all(c("sampleID", "fileName") %in% colnames(sampleAnno))) {
@@ -540,11 +540,11 @@ readPlateAnno <- function(filePath, deciMark){
 }
 
 readWellAnno <- function(filePath, deciMark){
-  wellAnno <- read_delim(
+  wellAnno <- readr::read_delim(
     filePath,
     delim = "\t",
-    locale = locale(decimal_mark = deciMark),
-    col_types = cols()
+    locale = readr::locale(decimal_mark = deciMark),
+    col_types = readr::cols()
   )
   # Ensure columns are present
   if (!all(c("wellID", "drug", "concentration") %in% colnames(wellAnno))) {

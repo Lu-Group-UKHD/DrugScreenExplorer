@@ -14,7 +14,11 @@ options(shiny.error = function() {
 
 # library(shinyr)
 library(shiny)
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(purrr)
+library(tibble)
+library(tidyr)
 library(pheatmap)
 library(RColorBrewer)
 library(plotly)

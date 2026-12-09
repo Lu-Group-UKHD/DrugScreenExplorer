@@ -41,7 +41,7 @@ createWellInput <- function(file, colNum, rowNum,
   for (eachEntry in entries) {
     outTable[[eachEntry]] <- ""
   }
-
+  
   if (platePerSample > 1) {
     newTab <- lapply(seq(platePerSample), function(x) {
       dplyr::mutate(outTable, plateID = x)
@@ -49,7 +49,5 @@ createWellInput <- function(file, colNum, rowNum,
       dplyr::bind_rows()
     outTable <- newTab
   }
-
-  write_delim(outTable, file = file, delim = "\t")
-
+  readr::write_delim(outTable, file = file, delim = "\t")
 }

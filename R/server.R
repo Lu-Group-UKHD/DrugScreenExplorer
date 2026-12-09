@@ -215,10 +215,9 @@
     #If no range is supplied, set colRange to NULL, which will trigger automatic parsing.
     columnRange <- reactive({
       if(input$colRight == 9999){
-        end <- findColumnCount(rawDir(), 
-                          input$sepText,
-                          skip = input$rowTop)#Skip to row Top  
-        c(input$colLeft, end)
+        end <- findColumnCount(rawDir(),
+                               input$sepText)
+               c(input$colLeft, end)
       } else {
         c(input$colLeft, input$colRight)
       }
