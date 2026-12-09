@@ -720,7 +720,7 @@ addHeaderAndIndex <- function(screenData, no_index, no_header){
 convertPlateToLong <- function(screenData){
   #Convert to long dfs
   long_plates <- lapply(screenData, function(plate) {
-    col_nums <- setdiff(names(plate), c("rowID","fileName"))
+    col_nums <- setdiff(names(plate), c("rowID", "fileName"))
     tidyr::pivot_longer(
                         plate,
                         cols = dplyr::all_of(col_nums),

@@ -58,6 +58,7 @@
 #' by sample rather than by plate. This is for situations where multiple samples
 #' are on the same plate.
 #' @importFrom stringr str_detect
+#' @importFrom tidyr drop_na
 #' @export
 #' @return A data frame with each row represent a well on a plate and the
 #' following columns:

@@ -95,6 +95,9 @@ importFrom(shinyBS,bsTooltip)
 importFrom(stats,complete.cases)
 importFrom(stringr,str_detect)
 importFrom(tibble,tibble)
-importFrom(tidyr,spread)
+importFrom(tidyr,
+  drop_na,
+  spread
+)
 importFrom(utils,unzip)
 importFrom(zip,zip)
