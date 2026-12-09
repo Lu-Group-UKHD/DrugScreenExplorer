@@ -27,6 +27,9 @@
 #' @importFrom zip zip
 #' @export createShinyData
 #' @examples
+#'
+#' temp <- tempdir()
+#'
 #' rawFolder <- system.file('testData/rawData',
 #'                           package = 'DrugScreenExplorer')
 #' plateFile <- system.file('testData/plateAnno/plateAnno.tsv',
@@ -35,8 +38,10 @@
 #'                          package = 'DrugScreenExplorer')
 #' createShinyData(rawDir = rawFolder,
 #'                 plateAnnotationFile = plateFile,
-#'                 wellAnnotationFile = wellFile)
-#' # return a zipped file names as "ShinyData.zip" in the working directory
+#'                 wellAnnotationFile = wellFile,
+#'                 dir = temp)
+#' # return a zipped file names as "ShinyData.zip" in the specified
+#' directory (tempdir() in this example)
 #'
 createShinyData <- function(rawDir,
                             plateAnnotationFile,

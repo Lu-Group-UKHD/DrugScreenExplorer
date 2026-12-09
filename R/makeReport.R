@@ -26,6 +26,7 @@
 #'
 #' # make html report
 #' makeReport(screenData_normalized, showCode = TRUE,
+#'            dir = tempdir(),
 #'            title = 'Report example',
 #'            author = 'Author Name', ifPlatePlot = FALSE)
 #'
