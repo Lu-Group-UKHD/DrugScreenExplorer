@@ -14,7 +14,7 @@ output:
     toc_depth: '3'
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{Introduction to DrugScreenExplore}
+  %\VignetteIndexEntry{Introduction to DrugScreenExplore Shiny UI}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 header-includes:
@@ -185,15 +185,13 @@ compressing a structured folder containing well annotations, plate annotations,
 and raw screening data. This compressed file can be directly created using the 
 *createShinyData()* function.
 
-Once the path to the compressed data is specified, several additional parameters 
-must be configured before importing: 
+Once the path to the compressed data is specified, the data can be imported into
+the data frame. If the data is not loading correctly, there is the ability to 
+adjust additional parameters to manually import the data.: 
 
 - The row and column ranges containing the actual values; 
 - The separator between these values;  
-- Whether commas is used as the decimal.  
-
-These are indeed required arguments in *readScreen()* function. Please refer to 
-the help document of *readScreen()* for information. 
+- Whether commas are used in place of decimals.  
 
 After setting these options, clicking the "Import" button will load and combine 
 all data into a single table. Upon successful import, the right panel will 
@@ -210,9 +208,12 @@ knitr::include_graphics("./graphs_in_vignettes/data_import.png")
 Adapted from *normalizePlate()* function, this R Shiny application offers two 
 normalization methods: 'negatives' or 'NPI'. The 'negatives' method requires 
 specifying negative controls, while 'NPI' needs both negative and positive drug 
-information For details, please refer to the normalizePlate() function 
-documentation. Note that normalization can be a time-consuming process; please 
-be patient.  
+information. For details, please refer to the normalizePlate() function 
+documentation. 
+Additionally, for single drug screen, the ability to select the curve metrics 
+used, including IC50, AUC, and DSS scores is available.
+Note that normalization and calculation of the scores can be a time-consuming 
+process; please be patient.  
 
 This procedure will return and display a table containing the following default 
 columns:
@@ -238,32 +239,34 @@ knitr::include_graphics("./graphs_in_vignettes/normalization.png")
 
 ```
 
+# Visualize the drug screen plate
+
 ## Edge effects Adjustment
 
-The final step in data processing is edge effect adjustment, performed by the 
+After normalization has been performed, the plate effects can will be visualized 
+and corrected on the Edge effects Adjustment tab. Correction is performed by the 
 *correctEdgeEffect()* function. Currently, two methods are supported for 
 estimating edge effects:
 
-- 'loess': Uses a local regression model to estimate edge effects.
+- 'loess': Uses a local regression model to estimate edge effects. It is a more 
+  general purpose model that is useful for uneven temperatures or spots.
 - 'sigmoid': An experimental feature that applies a 2D-sigmoid model for 
-estimation.
+estimation. It is designed to better detect edge effects, a common incubation 
+effect in viability screens.
 
+The top heat map shows the fitting of values based on the chosen model and 
+parameters. Visualizing what the expected effects are can help determine how 
+extensive the effects are.
+
+There are two methods that can be used to adjust the values. The bliss model
+will simply divide the normalized value by its estimated effect. In contrast,
+the LOESS model will use nearby values to smooth the application. 
 
 This adjustment process is also computationally intensive. Upon completion, a 
 new column named *normVal.cor* will be added to the normalized data table.
 
-
-```{r, out.width = "900px", echo = FALSE}
-
-knitr::include_graphics("./graphs_in_vignettes/edge_effects_adjustment.png")
-
-```
-
-
-# Visualize the drug screen plate
-
-The *Plate plot* panel displays a heatmap of a selected plate, showing values 
-such as viability, adjusted viability, z-score, or raw count. Detailed 
+The *Plate plot* panel displays a second heatmap of a selected plate, showing 
+values such as viability, adjusted viability, z-score, or raw count. Detailed 
 information for each well can be accessed by clicking on it in the heatmap. This 
 action generates a table containing comprehensive drug information and a line 
 plot illustrating how the selected value changes across different concentrations 
@@ -271,9 +274,10 @@ of the corresponding drug.
 
 ```{r, out.width = "900px", echo = FALSE}
 
-knitr::include_graphics("./graphs_in_vignettes/heatmap_by_plate.png")
+knitr::include_graphics("./graphs_in_vignettes/edge_effects_heatmap.png")
 
 ```
+
 
 
 # Explore the dose-response effects of drugs

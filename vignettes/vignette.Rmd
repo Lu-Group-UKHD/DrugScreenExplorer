@@ -201,8 +201,8 @@ A *wellAnno.csv* file will be created for a 384-well (16\*24) plate. The
 *wellID* is automatically filled by the *drug* and *concentration* columns 
 need to be filled manual.
 
-If more than one plate layouts for a sample are used in the screen, for example, 
-when one plate is not enough for testing all the drugs, the *platePerSample* 
+If more than one plate layout for a sample are used in the screen (for example, 
+when one plate is not enough for testing all the drugs) the *platePerSample* 
 parameter can be used to specify how many different plate layouts are used for 
 each sample.
 
@@ -240,8 +240,8 @@ A tidy table containing the drug screening result and metadata will be created.
 The raw data format may vary across different platforms. *readScreen()* provides 
 two arguments *rowRange* and *colRange* specifying the staring and ending 
 positions of the numeric data that represent signals. For instance, 
-*rowRange = c(3, 18)* and *colRange = 2* indicate that the data spans rows 3 
-to 18 and columns 2 to the last column, containing the signal information. 
+*rowRange = c(3, 18)* and *colRange = (2,25)* indicate that the data spans rows 
+3 to 18 and columns 2 to 25, containing the signal information. 
 Argument *sep* can specify delimiters (e.g, "," or "[;\t]"), where regular 
 expression is supported. 
 
@@ -310,9 +310,6 @@ head(screenData %>% dplyr::select(wellID, value, sampleID, drug,
 
 ```
 
-The results one step procedure using *readScreen()* would be identical to the 
-output of the two-step procedure by employing *readScreen* and 
-*normalizePlate()*.
 
 # Quality control
 
