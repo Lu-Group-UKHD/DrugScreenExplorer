@@ -42,6 +42,9 @@ a specific directory structure within a temporary location, and then
 compresses this structure into a zip archive.
 }
 \examples{
+
+temp <- tempdir()
+
 rawFolder <- system.file('testData/rawData',
                           package = 'DrugScreenExplorer')
 plateFile <- system.file('testData/plateAnno/plateAnno.tsv',
@@ -50,7 +53,9 @@ wellFile  <- system.file('testData/wellAnno/wellAnno.tsv',
                          package = 'DrugScreenExplorer')
 createShinyData(rawDir = rawFolder,
                 plateAnnotationFile = plateFile,
-                wellAnnotationFile = wellFile)
-# return a zipped file names as "ShinyData.zip" in the working directory
+                wellAnnotationFile = wellFile,
+                dir = temp)
+# return a zipped file named "ShinyData.zip" in the specified
+# directory (tempdir() in this example)
 
 }

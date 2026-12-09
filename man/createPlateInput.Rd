@@ -36,7 +36,9 @@ the package vignette.
 \examples{
 # create a template for plate annotation file
 rawFolder <- system.file('testData/rawData', package = 'DrugScreenExplorer')
-createPlateInput(rawDir = rawFolder, file = 'plateAnno.tsv',
+temp <- tempdir()
+file <- file.path(temp, 'plateAnno.tsv')
+createPlateInput(rawDir = rawFolder, file = file,
     entries = c('sampleID', 'patientID'))
 # see vignette for more instructions
 }

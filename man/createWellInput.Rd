@@ -42,7 +42,9 @@ the package vignette.
 }
 \examples{
 # create a template for well annotation file
-createWellInput(file = 'wellAnno.tsv', colNum = 24,
+temp <- tempdir()
+file <- file.path(temp, 'wellAnno.tsv')
+createWellInput(file = file, colNum = 24,
                 rowNum = 16, entries = c('drug', 'concentration'))
 # see vignette for more instructions
 }

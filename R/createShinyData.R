@@ -40,8 +40,8 @@
 #'                 plateAnnotationFile = plateFile,
 #'                 wellAnnotationFile = wellFile,
 #'                 dir = temp)
-#' # return a zipped file names as "ShinyData.zip" in the specified
-#' directory (tempdir() in this example)
+#' # return a zipped file named "ShinyData.zip" in the specified
+#' # directory (tempdir() in this example)
 #'
 createShinyData <- function(rawDir,
                             plateAnnotationFile,
